@@ -1,5 +1,5 @@
-import designedForImg from "../assets/designed for img.png";
-import listIcon from "../assets/list Icon.png";
+import designedForImg from "../assets/designed-for-img.png";
+import listIcon from "../assets/list-Icon.png";
 export default function DesignedFor() {
   return (
     <section className="container my-sectionMargine-mob sm:my-sectionMargine py-sectionPadding-mob sm:py-sectionPadding flex flex-col lg:flex-row items-center justify-between gap-6">

@@ -1,4 +1,4 @@
-import howItWorksImg from "../assets/How it works section img.png";
+import howItWorksImg from "../assets/How-it-works-section-img.png";
 import { motion } from "framer-motion";
 
 export default function HowItWorks() {
