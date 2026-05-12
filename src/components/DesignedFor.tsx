@@ -37,7 +37,7 @@ export default function DesignedFor() {
       <img
         src={designedForImg}
         alt="designed for section image"
-        className="rounded-2xl max-w-[350px] sm:max-w-[550px] lg:max-w-[600px] "
+        className="rounded-2xl max-w-[300px] sm:max-w-[520px]"
       />
     </section>
   );

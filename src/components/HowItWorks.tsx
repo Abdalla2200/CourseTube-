@@ -1,4 +1,4 @@
-import howItWorksImg from "../assets/How-it-works-section-img.png";
+import howItWorksImg from "../assets/how-it-works-img.png";
 import { motion } from "framer-motion";
 
 export default function HowItWorks() {
@@ -53,7 +53,7 @@ export default function HowItWorks() {
         transition={{ duration: 0.6 }}
         src={howItWorksImg}
         alt="How it works section image"
-        className="rounded-2xl max-w-[350px] sm:max-w-[550px] lg:max-w-[600px] "
+        className="rounded-2xl max-w-[300px] sm:max-w-[550px] lg:max-w-[600px] "
       />
     </section>
   );
