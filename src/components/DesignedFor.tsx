@@ -1,9 +1,14 @@
 import designedForImg from "../assets/designed-for-img.png";
 import listIcon from "../assets/list-Icon.png";
+import { motion } from "framer-motion";
 export default function DesignedFor() {
   return (
     <section className="container my-sectionMargine-mob sm:my-sectionMargine py-sectionPadding-mob sm:py-sectionPadding flex flex-col lg:flex-row items-center justify-between gap-6">
-      <div className="">
+      <motion.div
+        initial={{ opacity: 0, y: 150 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
+      >
         <div className="container text-center lg:text-start max-w-[550px] mb-8">
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-primary-tx mb-3">
             Designed for Deep Work
@@ -33,8 +38,11 @@ export default function DesignedFor() {
             </p>
           </li>
         </ul>
-      </div>
-      <img
+      </motion.div>
+      <motion.img
+        initial={{ opacity: 0, y: 200 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.7 }}
         src={designedForImg}
         alt="designed for section image"
         className="rounded-2xl max-w-[300px] sm:max-w-[520px]"

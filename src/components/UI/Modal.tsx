@@ -87,42 +87,42 @@ export default function Modal() {
           <p>{loading && playlistId ? "Fetching..." : "Fetch Playlist"}</p>
         </button>
         {error && <p className="text-red-400 mt-2">{error}</p>}
-        <div className="bg-primary-bg min-h-[200px] relative mt-4 sm:mt-8 p-3 sm:p-4 rounded-xl">
+        <div className="bg-primary-bg flex justify-center items-center min-h-[200px] relative mt-4 sm:mt-8 p-3 sm:p-4 rounded-xl">
           {loading && (
             <div className="animate-spin border-2 border-b-transparent border-accent w-[48px] h-[48px] rounded-full mx-auto mt-14"></div>
           )}
           {playlist && (
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-2 sm:gap-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-2 md:gap-6">
               <span
-                className="absolute top-[2px] right-[2px] text-accent cursor-pointer"
+                className="absolute top-1 right-1 text-accent cursor-pointer"
                 onClick={handleClearData}
               >
                 <X />
               </span>
               <img
-                className="w-[100px] sm:w-[150px] object-cover rounded-lg"
+                className="w-[100px] md:w-[200px] object-contain rounded-lg"
                 src={playlist.snippet.thumbnails?.medium?.url}
                 alt={playlist.snippet.title}
               />
 
-              <div className="text-center sm:text-start">
+              <div className="text-center md:text-start">
                 <h1 className="text-primary-tx sm:text-lg font-bold mb-2 line-clamp-2">
                   {playlist.snippet.title}
                 </h1>
-                <p className="text-sm text-secondary-tx mb-3 sm:mb-6 line-clamp-1">
+                <p className="text-sm text-secondary-tx mb-3 md:mb-6 line-clamp-1">
                   By {playlist.snippet.channelTitle}
                 </p>
-                <div className="flex items-center gap-3 justify-center sm:justify-start ">
+                <div className="flex items-center gap-3 justify-center md:justify-start ">
                   <button
                     disabled={isSaved}
                     onClick={() => savePlaylist(playlist)}
-                    className={` text-black rounded-full font-semibold    py-1 sm:py-2 px-2 sm:px-4 duration-150 text-sm ${isSaved ? "cursor-not-allowed bg-gray-500" : "cursor-pointer bg-primary-tx hover:bg-white/80"}`}
+                    className={` text-black rounded-full font-semibold py-1 md:py-2 px-2 md:px-4 duration-150 text-sm ${isSaved ? "cursor-not-allowed bg-gray-500" : "cursor-pointer bg-primary-tx hover:bg-white/80"}`}
                   >
                     {isSaved ? "Saved" : "Save Course"}
                   </button>
                   <button
                     onClick={handleStartNowBtn}
-                    className="bg-accent text-muted rounded-full font-semibold  hover:bg-accent/80 cursor-pointer py-1 sm:py-2 px-2 sm:px-4 duration-150 text-sm"
+                    className="bg-accent text-muted rounded-full font-semibold  hover:bg-accent/80 cursor-pointer py-1 md:py-2 px-2 md:px-4 duration-150 text-sm"
                   >
                     Start Learning
                   </button>

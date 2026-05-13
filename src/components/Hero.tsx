@@ -1,5 +1,6 @@
 import { Rocket } from "lucide-react";
 import { useModal } from "../store/useModal";
+import { motion } from "framer-motion";
 
 export default function Hero() {
   const openModal = useModal((state) => state.openModal);
@@ -15,13 +16,14 @@ export default function Hero() {
           progress, mark videos as watched, and pick up right where you left
           off.
         </p>
-        <button
+        <motion.button
+          whileHover={{ scale: 1.05 }}
           onClick={openModal}
           className="flex items-center gap-2 text-muted bg-accent rounded-full py-4 sm:py-6 px-8 sm:px-12 hover:bg-accent/80 duration-200"
         >
           <Rocket />
           <span>Start Learning Now</span>
-        </button>
+        </motion.button>
       </div>
     </section>
   );

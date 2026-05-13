@@ -1,5 +1,4 @@
 import { Link, NavLink } from "react-router-dom";
-import { motion } from "framer-motion";
 import { useModal } from "../store/useModal";
 export default function Header() {
   const navLinks = [
@@ -9,12 +8,7 @@ export default function Header() {
   const openModal = useModal((state) => state.openModal);
 
   return (
-    <motion.header
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.5 }}
-      className="bg-secondary-bg py-4 shadow-sm shadow-accent/60  z-40"
-    >
+    <header className="bg-secondary-bg py-4 shadow-sm shadow-accent/60  z-40">
       <nav className="container flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
           <img
@@ -48,6 +42,6 @@ export default function Header() {
           Add Course
         </button>
       </nav>
-    </motion.header>
+    </header>
   );
 }

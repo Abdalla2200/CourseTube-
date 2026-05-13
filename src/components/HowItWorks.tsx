@@ -13,7 +13,7 @@ export default function HowItWorks() {
       <motion.div
         initial={{ x: -200, opacity: 0 }}
         whileInView={{ x: 0, opacity: 1 }}
-        transition={{ duration: 0.6 }}
+        transition={{ duration: 1 }}
         className=""
       >
         <div className="text-center lg:text-start max-w-[550px] mb-10">
