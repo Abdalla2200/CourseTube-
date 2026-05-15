@@ -8,15 +8,22 @@ import type {
 const BASE_URL = "https://www.googleapis.com/youtube/v3";
 const API_KEY = import.meta.env.VITE_YOUTUBE_API_KEY;
 
-async function apiFetch<T>(endPoint: string): Promise<T> {
-  const response = await fetch(`${BASE_URL}${endPoint}`);
+const cache = new Map<string, unknown>();
 
+async function apiFetch<T>(endPoint: string): Promise<T> {
+  const url = `${BASE_URL}${endPoint}`;
+  if (cache.has(url)) {
+    return cache.get(url) as T;
+  }
+
+  const response = await fetch(url);
   const data = await response.json();
 
   if (!response.ok) {
     throw new Error(data.error?.message || `Error ${response.status}`);
   }
 
+  cache.set(url, data);
   return data;
 }
 

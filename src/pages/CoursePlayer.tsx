@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 import { useParams } from "react-router-dom";
 import usePlaylistVideos from "../hooks/usePlaylistVideos";
 import LoadingHandler from "../components/UI/LoadingHandler";
@@ -26,7 +26,10 @@ export default function CoursePlayer() {
   const removeWatchedVideo = useVideosStore((s) => s.removeWatchedVideo);
   const setLessonCount = useVideosStore((s) => s.setLessonCount);
 
-  const videoIds = videoes?.map((v) => v.snippet.resourceId.videoId) ?? [];
+  const videoIds = useMemo(
+    () => videoes?.map((v) => v.snippet.resourceId.videoId) ?? [],
+    [videoes],
+  );
   const { durationMap } = useVideosDuration(videoIds);
 
   useEffect(() => {
