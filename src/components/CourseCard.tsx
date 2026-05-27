@@ -23,11 +23,11 @@ export default function CourseCard({ course }: { course: PlaylistItem }) {
       ? Math.min(100, Math.round((watched.length / totalLessons) * 100))
       : 0;
   return (
-    <div className="flex flex-col rounded-xl bg-secondary-bg overflow-hidden hover:scale-[1.03] duration-300 h-full">
+    <div className="flex flex-col rounded-xl bg-secondary-bg overflow-hidden  h-full">
       <img
         src={course.snippet.thumbnails?.medium?.url}
         alt={course.snippet.title}
-        className="w-full object-cover"
+        className="w-full object-cover hover:scale-[1.05] duration-300"
       />
 
       <div className="flex flex-col flex-1 p-6">
@@ -67,7 +67,7 @@ export default function CourseCard({ course }: { course: PlaylistItem }) {
 
           <Link
             to={`/myCourses/${course.id}`}
-            className="rounded-lg block text-center w-full bg-accent hover:bg-accent/80 text-muted font-semibold py-2"
+            className="rounded-lg block text-center w-full bg-accent hover:bg-accent/80 text-muted font-semibold py-2 hover:scale-[1.02] duration-200"
           >
             {progressPercent > 0 ? "CONTINUE" : "START"}
           </Link>
