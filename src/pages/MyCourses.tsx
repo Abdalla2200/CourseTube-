@@ -11,9 +11,15 @@ export default function MyCourses() {
   return (
     <div className="container mb-12">
       <div className="mt-2 mb-8">
-        <h1 className="text-4xl font-bold text-primary-tx mt-4 mb-2">
-          My Courses
-        </h1>
+        <div className="flex items-center gap-4 justify-between mt-4 mb-2">
+          <h1 className="text-4xl font-bold text-primary-tx">My Courses</h1>
+          <button
+            onClick={openModal}
+            className="sm:hidden md:font-semibold bg-accent hover:bg-accent/80 duration-200 rounded-xl text-sm py-1 px-4 text-muted"
+          >
+            Add Course
+          </button>
+        </div>
         <p className="text-secondary-tx ">
           Continue where you left off in your learning journey.
         </p>
